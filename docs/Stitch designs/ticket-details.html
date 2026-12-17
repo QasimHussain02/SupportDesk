@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#TK-1042 Unable to access my account — SupportDesk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-border': '#1E293B',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-secondary': '#374151',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F5F5F4',
+        'light-on-surface-subtle': '#4B5563',
+        'light-surface-hover': '#F3F4F6',
+        'light-on-surface-variant': '#4B5563',
+        'light-muted': '#6B7280',
+        'light-outline': '#D1D5DB',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'sidebar-width': '240px',
+        'topbar-height': '56px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'menu-enter': '150ms',
+        'modal-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'menu-enter': '0ms',
+        'modal-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'menu-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAF9;
+      color: #111827;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Application Sidebar (240px — Identical Shell) -->
+    <aside data-component-id="navigation-sidebar" data-component-type="sidebar" data-component-variant="sidebar" aria-label="Main navigation" class="w-sidebar-width shrink-0 bg-sidebar text-on-sidebar border-r border-sidebar-border flex flex-col justify-between min-h-[1024px] select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-md py-sm border-b border-sidebar-border flex flex-col gap-sm">
+          <div class="flex items-center gap-xs pt-micro">
+            <span class="w-7 h-7 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-sidebar tracking-tight">SupportDesk</span>
+          </div>
+
+          <button type="button" class="w-full flex items-center justify-between px-xs py-1.5 rounded-sm bg-sidebar-hover/60 hover:bg-sidebar-hover border border-sidebar-border transition-colors duration-state-change">
+            <div class="flex items-center gap-xs min-w-0">
+              <span class="w-5 h-5 rounded-xs bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">AT</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Acme Technologies</span>
+            </div>
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-sidebar-muted shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="p-sm flex flex-col gap-micro">
+          <a href="#" class="flex items-center gap-xs px-xs py-xs rounded-sm text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+
+          <a href="#" aria-current="page" class="flex items-center justify-between px-xs py-xs rounded-sm bg-sidebar-hover text-on-sidebar transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <i data-lucide="inbox" class="w-4 h-4 text-on-sidebar shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Tickets</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary text-light-on-primary px-micro py-0.5 rounded-xs tabular-nums">42</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-xs px-xs py-xs rounded-sm text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors duration-state-change">
+            <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Customers</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-xs px-xs py-xs rounded-sm text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team Members</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-xs px-xs py-xs rounded-sm text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-sm border-t border-sidebar-border flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-xs px-xs py-xs rounded-sm hover:bg-sidebar-hover transition-colors duration-state-change">
+          <span class="relative w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">SC</span>
+            <span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-light-success ring-2 ring-sidebar" aria-label="Online"></span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Sarah Chen</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Admin</div>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sidebar-muted shrink-0" aria-hidden="true"></i>
+        </a>
+
+        <button type="button" class="w-full flex items-center gap-xs px-xs py-1.5 rounded-sm text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header (56px — Identical Shell) -->
+      <header data-component-id="navigation-topbar" data-component-type="topbar" data-component-variant="topbar" class="h-topbar-height bg-light-surface border-b border-light-outline-variant px-lg flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-xs">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tickets</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted">/ #TK-1042</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="relative flex items-center w-72">
+            <span aria-hidden="true" class="absolute left-sm text-light-muted pointer-events-none">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </span>
+            <input type="search" placeholder="Search tickets, customers..." aria-label="Global search" class="w-full h-8 pl-8 pr-10 rounded-sm border border-light-outline-variant bg-light-surface-subtle font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+            <kbd data-design-text-token="label-sm" class="font-label text-label-sm absolute right-xs px-micro py-0.5 bg-light-surface border border-light-outline-variant rounded-xs text-light-muted pointer-events-none">⌘K</kbd>
+          </div>
+
+          <button data-component-id="badge-notification-bell" data-component-type="badge" data-component-variant="dot" type="button" aria-label="Notifications (3 unread)" class="relative w-8 h-8 rounded-sm border border-light-outline-variant bg-light-surface hover:bg-light-surface-hover flex items-center justify-center text-light-on-surface-variant transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary ring-2 ring-light-surface" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="h-8 pl-micro pr-xs rounded-sm border border-light-outline-variant bg-light-surface hover:bg-light-surface-hover flex items-center gap-xs transition-colors duration-state-change">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">SC</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sarah Chen</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Ticket Details Content -->
+      <main class="flex-1 p-lg flex flex-col gap-md">
+
+        <!-- Page Header & Top Actions -->
+        <section aria-label="Ticket header" class="flex flex-wrap items-start justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-micro">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-micro">
+              <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-muted hover:text-light-on-surface">Dashboard</a>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">/</span>
+              <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-muted hover:text-light-on-surface">Tickets</a>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">/</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">TK-1042</span>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background">Unable to access my account</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs py-0.5 rounded-xs bg-light-surface-subtle border border-light-outline-variant text-light-on-surface-variant tabular-nums">#TK-1042</span>
+            </div>
+          </div>
+
+          <!-- Top Actions -->
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" class="h-9 px-sm bg-light-surface border border-light-outline hover:bg-light-surface-hover text-light-on-surface rounded-sm inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="w-2 h-2 rounded-full bg-light-info" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Change status</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-muted" aria-hidden="true"></i>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-9 px-sm bg-light-surface border border-light-outline hover:bg-light-surface-hover text-light-on-surface rounded-sm inline-flex items-center gap-xs transition-colors duration-state-change">
+              <i data-lucide="pencil" class="w-3.5 h-3.5 text-light-muted" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit ticket</span>
+            </button>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions" class="w-9 h-9 bg-light-surface border border-light-outline hover:bg-light-surface-hover text-light-on-surface-variant rounded-sm inline-flex items-center justify-center transition-colors duration-state-change">
+              <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Two-Column Workspace: Conversation (Left) + Ticket Info (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- LEFT MAIN AREA: Chronological Conversation + Reply Composer (8 cols) -->
+          <section aria-label="Ticket conversation" class="lg:col-span-8 flex flex-col gap-md">
+
+            <!-- Message 1: Initial Customer Message -->
+            <article class="bg-light-surface border border-light-outline-variant rounded p-md flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs">
+                  <span class="w-7 h-7 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">DP</span>
+                  </span>
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">David Park</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-micro py-0.5 rounded-xs bg-light-secondary-container text-light-on-secondary-container">Customer</span>
+                  </div>
+                </div>
+                <time data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums">Dec 16, 2026 · 9:14 AM</time>
+              </header>
+
+              <div class="pl-9 flex flex-col gap-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  Hi team, since 8:45 AM UTC none of our EU regional operators can sign in via SSO. Our identity provider is returning a SAML validation error stating the workspace certificate has expired.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  We have 35 support agents blocked from accessing the queue right now. Could you help us rotate the certificate or temporarily enable fallback login?
+                </p>
+              </div>
+            </article>
+
+            <!-- Message 2: Agent Reply (Subtle Indigo Tint Distinction) -->
+            <article class="bg-light-primary-container/25 border border-light-outline-variant rounded p-md flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs">
+                  <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">MK</span>
+                  </span>
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Marcus Klein</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-micro py-0.5 rounded-xs bg-light-primary-container text-light-on-primary-container">Agent</span>
+                  </div>
+                </div>
+                <time data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums">Dec 16, 2026 · 9:28 AM</time>
+              </header>
+
+              <div class="pl-9 flex flex-col gap-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  Hi David — I&#39;ve checked your Northwind Logistics workspace configuration. Your EU SAML signing certificate expired at 08:30 UTC today.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  I&#39;ve enabled temporary password fallback for your workspace admins so you can sign in immediately while we upload the new IdP metadata XML. Please reply with your updated metadata URL or let me know once you&#39;ve uploaded it in Workspace Settings.
+                </p>
+              </div>
+            </article>
+
+            <!-- Message 3: Internal Note Example -->
+            <article class="bg-light-warning-container/30 border border-light-warning-container rounded p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs">
+                  <span class="w-6 h-6 rounded-full bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0">
+                    <i data-lucide="lock" class="w-3 h-3" aria-hidden="true"></i>
+                  </span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-warning-container">Marcus Klein</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-micro py-0.5 rounded-xs bg-light-warning-container text-light-on-warning-container">Internal Note</span>
+                </div>
+                <time data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">9:31 AM</time>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface pl-8">
+                Verified enterprise SLA tier (15-min first response). Keep ticket at Urgent until SAML metadata rotation is confirmed.
+              </p>
+            </article>
+
+            <!-- Reply Composer -->
+            <div id="reply-composer" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+              <!-- Composer Mode Tabs -->
+              <div class="px-md py-xs border-b border-light-outline-variant bg-light-surface-subtle flex items-center justify-between">
+                <div class="flex items-center gap-xs" role="tablist" aria-label="Reply mode">
+                  <button id="mode-public-btn" type="button" role="tab" aria-selected="true" class="h-7 px-sm rounded-xs bg-light-surface border border-light-outline-variant text-light-on-surface inline-flex items-center gap-micro transition-colors duration-state-change">
+                    <i data-lucide="reply" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Public Reply</span>
+                  </button>
+                  <button id="mode-note-btn" type="button" role="tab" aria-selected="false" class="h-7 px-sm rounded-xs bg-transparent hover:bg-light-surface-hover text-light-on-surface-variant inline-flex items-center gap-micro transition-colors duration-state-change">
+                    <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Internal Note</span>
+                  </button>
+                </div>
+                <span id="composer-visibility-hint" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                  Visible to customer
+                </span>
+              </div>
+
+              <!-- Multiline Input -->
+              <div id="composer-body" class="p-md transition-colors duration-state-change">
+                <textarea id="reply-textarea" rows="4" placeholder="Write a reply to David Park..." aria-label="Reply message" class="w-full p-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+              </div>
+
+              <!-- Composer Footer -->
+              <div class="px-md py-sm border-t border-light-outline-variant bg-light-surface-subtle flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                  Press ⌘+Enter to send
+                </span>
+                <button id="send-reply-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-9 px-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary rounded-sm inline-flex items-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <i data-lucide="send" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Reply</span>
+                </button>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- RIGHT SIDEBAR: Ticket Information & Activity History (4 cols) -->
+          <aside aria-label="Ticket information" class="lg:col-span-4 flex flex-col gap-md">
+
+            <!-- Ticket Properties Card -->
+            <div class="bg-light-surface border border-light-outline-variant rounded divide-y divide-light-outline-variant">
+              <div class="px-md py-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ticket Information</h3>
+              </div>
+
+              <div class="p-md flex flex-col gap-sm">
+                <!-- Editable Status -->
+                <label class="flex flex-col gap-micro">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Status</span>
+                  <select aria-label="Ticket status" class="h-8 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                    <option value="open" selected>Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </label>
+
+                <!-- Editable Priority -->
+                <label class="flex flex-col gap-micro">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Priority</span>
+                  <select aria-label="Ticket priority" class="h-8 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent" selected>Urgent</option>
+                  </select>
+                </label>
+
+                <!-- Assigned Agent -->
+                <div class="flex flex-col gap-micro pt-micro">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Assigned Agent</span>
+                  <div class="flex items-center justify-between px-sm py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-subtle">
+                    <div class="flex items-center gap-xs">
+                      <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">MK</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Marcus Klein</span>
+                    </div>
+                    <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:text-light-primary-hover">Reassign</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customer Information -->
+              <div class="p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Customer</span>
+                <div class="flex items-center gap-xs">
+                  <span class="w-8 h-8 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center shrink-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">NL</span>
+                  </span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Northwind Logistics</div>
+                    <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted truncate">David Park · david.park@northwind.io</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dates & Tags -->
+              <div class="p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Created</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface tabular-nums">Dec 16, 2026 · 9:14 AM</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Last Updated</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface tabular-nums">12m ago</span>
+                </div>
+                <div class="flex flex-col gap-micro pt-micro">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Tags</span>
+                  <div class="flex flex-wrap items-center gap-micro">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-xs py-0.5 rounded-xs bg-light-secondary-container text-light-on-secondary-container">sso</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-xs py-0.5 rounded-xs bg-light-secondary-container text-light-on-secondary-container">enterprise</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-xs py-0.5 rounded-xs bg-light-secondary-container text-light-on-secondary-container">auth</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Ticket Activity / History -->
+            <div class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+              <div class="px-md py-sm border-b border-light-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ticket Activity</h3>
+              </div>
+              <ul class="p-md space-y-sm">
+                <li class="flex items-center gap-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Marcus Klein sent a reply</p>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums shrink-0">9:28 AM</span>
+                  </div>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Priority set to Urgent</p>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums shrink-0">9:20 AM</span>
+                  </div>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-muted shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Assigned to Marcus Klein</p>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums shrink-0">9:18 AM</span>
+                  </div>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-info shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Ticket #TK-1042 created</p>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted tabular-nums shrink-0">9:14 AM</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+          </aside>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const publicBtn = document.getElementById('mode-public-btn');
+      const noteBtn = document.getElementById('mode-note-btn');
+      const composerBody = document.getElementById('composer-body');
+      const textarea = document.getElementById('reply-textarea');
+      const hint = document.getElementById('composer-visibility-hint');
+      const sendBtnSpan = document.querySelector('#send-reply-btn span');
+
+      const setMode = (isNote) => {
+        if (!publicBtn || !noteBtn || !composerBody || !textarea || !hint || !sendBtnSpan) return;
+        publicBtn.setAttribute('aria-selected', String(!isNote));
+        noteBtn.setAttribute('aria-selected', String(isNote));
+
+        if (isNote) {
+          noteBtn.className = 'h-7 px-sm rounded-xs bg-light-warning-container border border-light-warning-container text-light-on-warning-container inline-flex items-center gap-micro transition-colors duration-state-change';
+          publicBtn.className = 'h-7 px-sm rounded-xs bg-transparent hover:bg-light-surface-hover text-light-on-surface-variant inline-flex items-center gap-micro transition-colors duration-state-change';
+          composerBody.className = 'p-md bg-light-warning-container/25 transition-colors duration-state-change';
+          textarea.placeholder = 'Write an internal note visible only to your team...';
+          hint.textContent = 'Internal only — hidden from customer';
+          sendBtnSpan.textContent = 'Add Internal Note';
+        } else {
+          publicBtn.className = 'h-7 px-sm rounded-xs bg-light-surface border border-light-outline-variant text-light-on-surface inline-flex items-center gap-micro transition-colors duration-state-change';
+          noteBtn.className = 'h-7 px-sm rounded-xs bg-transparent hover:bg-light-surface-hover text-light-on-surface-variant inline-flex items-center gap-micro transition-colors duration-state-change';
+          composerBody.className = 'p-md transition-colors duration-state-change';
+          textarea.placeholder = 'Write a reply to David Park...';
+          hint.textContent = 'Visible to customer';
+          sendBtnSpan.textContent = 'Send Reply';
+        }
+      };
+
+      if (publicBtn) publicBtn.addEventListener('click', () => setMode(false));
+      if (noteBtn) noteBtn.addEventListener('click', () => setMode(true));
+    });
+  </script>
+
+
+</body></html>

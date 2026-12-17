@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SupportDesk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-border': '#1E293B',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-secondary': '#374151',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F5F5F4',
+        'light-on-surface-subtle': '#4B5563',
+        'light-surface-hover': '#F3F4F6',
+        'light-on-surface-variant': '#4B5563',
+        'light-muted': '#6B7280',
+        'light-outline': '#D1D5DB',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'sidebar-width': '240px',
+        'topbar-height': '56px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'menu-enter': '150ms',
+        'modal-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'menu-enter': '0ms',
+        'modal-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'menu-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAF9;
+      color: #111827;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Branding Column -->
+    <section aria-label="SupportDesk overview" class="bg-sidebar text-on-sidebar border-b lg:border-b-0 lg:border-r border-sidebar-border px-xl py-xl lg:px-2xl lg:py-2xl flex flex-col justify-between">
+      <!-- Wordmark -->
+      <div class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-sidebar tracking-tight">SupportDesk</span>
+      </div>
+
+      <!-- Core Copy -->
+      <div class="max-w-md py-xl lg:py-0 flex flex-col gap-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-sidebar text-balance">
+          Support your customers better.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-sidebar-muted text-pretty">
+          Manage conversations, organize support requests, and keep your team connected.
+        </p>
+      </div>
+
+      <!-- Subtle Workspace Footer -->
+      <div class="pt-lg border-t border-sidebar-border flex items-center justify-between gap-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-sidebar-muted">Multi-tenant Customer Support Platform</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sidebar-muted">v1.0</span>
+      </div>
+    </section>
+
+    <!-- Right Login Form Column -->
+    <section aria-label="Sign in" class="bg-light-background px-lg py-xl flex items-center justify-center">
+      <div class="w-full max-w-[420px] flex flex-col gap-lg">
+        <div class="bg-light-surface border border-light-outline-variant rounded p-xl flex flex-col gap-lg">
+
+          <!-- Form Header -->
+          <header class="flex flex-col gap-micro">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Welcome back
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Sign in to your SupportDesk workspace to continue.
+            </p>
+          </header>
+
+          <!-- Login Form -->
+          <form class="flex flex-col gap-md" onsubmit="event.preventDefault();">
+
+            <!-- Work Email -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-micro">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</span>
+              <input type="email" name="email" autocomplete="email" required placeholder="name@company.com" class="h-10 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- Password with Show/Hide Control -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-micro">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" name="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full h-10 pl-sm pr-10 rounded-sm border border-light-outline bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-xs w-8 h-8 rounded-xs text-light-muted hover:text-light-on-surface hover:bg-light-surface-hover inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <i id="eye-show" data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  <i id="eye-hide" data-lucide="eye-off" class="w-4 h-4 hidden" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-sm pt-micro">
+              <label class="inline-flex items-center gap-xs cursor-pointer select-none">
+                <input type="checkbox" name="remember" class="w-4 h-4 rounded-xs border-light-outline text-light-primary focus:ring-light-primary focus:ring-offset-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Remember me</span>
+              </label>
+
+              <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-xs">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Sign In Button -->
+            <div class="pt-xs">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-10 px-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary rounded-sm inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Company Registration Link -->
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+          <span data-design-text-token="body-sm">New to SupportDesk?</span>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-primary-hover ml-micro transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-xs">
+            Create your workspace.
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const passwordInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const eyeShow = document.getElementById('eye-show');
+      const eyeHide = document.getElementById('eye-hide');
+
+      if (passwordInput && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', String(isHidden));
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          if (eyeShow && eyeHide) {
+            eyeShow.classList.toggle('hidden', isHidden);
+            eyeHide.classList.toggle('hidden', !isHidden);
+          }
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

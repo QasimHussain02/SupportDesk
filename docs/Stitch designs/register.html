@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Workspace — SupportDesk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-border': '#1E293B',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-secondary': '#374151',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F5F5F4',
+        'light-on-surface-subtle': '#4B5563',
+        'light-surface-hover': '#F3F4F6',
+        'light-on-surface-variant': '#4B5563',
+        'light-muted': '#6B7280',
+        'light-outline': '#D1D5DB',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'sidebar-width': '240px',
+        'topbar-height': '56px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'menu-enter': '150ms',
+        'modal-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'menu-enter': '0ms',
+        'modal-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'menu-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAF9;
+      color: #111827;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Branding Column (Matches Login.html) -->
+    <section aria-label="SupportDesk overview" class="bg-sidebar text-on-sidebar border-b lg:border-b-0 lg:border-r border-sidebar-border px-xl py-xl lg:px-2xl lg:py-2xl flex flex-col justify-between">
+      <!-- Wordmark -->
+      <div class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-sidebar tracking-tight">SupportDesk</span>
+      </div>
+
+      <!-- Core Copy -->
+      <div class="max-w-md py-xl lg:py-0 flex flex-col gap-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-sidebar text-balance">
+          Your support workspace starts here.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-sidebar-muted text-pretty">
+          Organize customers, manage support tickets, and keep your team collaborating in one dedicated place.
+        </p>
+      </div>
+
+      <!-- Subtle Workspace Footer -->
+      <div class="pt-lg border-t border-sidebar-border flex items-center justify-between gap-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-sidebar-muted">Multi-tenant Customer Support Platform</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sidebar-muted">v1.0</span>
+      </div>
+    </section>
+
+    <!-- Right Registration Form Column -->
+    <section aria-label="Create workspace" class="bg-light-background px-lg py-lg flex items-center justify-center">
+      <div class="w-full max-w-[460px] flex flex-col gap-md">
+        <div class="bg-light-surface border border-light-outline-variant rounded p-lg lg:p-xl flex flex-col gap-md">
+
+          <!-- Form Header -->
+          <header class="flex flex-col gap-micro">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Create your workspace
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Set up an isolated SupportDesk workspace for your company.
+            </p>
+          </header>
+
+          <!-- Registration Form -->
+          <form class="flex flex-col gap-sm" onsubmit="event.preventDefault();">
+
+            <!-- Company Name & Full Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-micro">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Company Name</span>
+                <input type="text" name="company" autocomplete="organization" required placeholder="Acme Corp" class="h-9 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-micro">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Your Full Name</span>
+                <input type="text" name="fullName" autocomplete="name" required placeholder="Elena Rostova" class="h-9 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+              </label>
+            </div>
+
+            <!-- Work Email -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-micro">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work Email</span>
+              <input type="email" name="email" autocomplete="email" required placeholder="elena@acmecorp.io" aria-describedby="email-hint" class="h-9 px-sm rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+              <span id="email-hint" data-design-text-token="label-md" class="font-label text-label-md text-light-muted">
+                Use your company email domain; personal addresses are not permitted.
+              </span>
+            </label>
+
+            <!-- Password with Visibility Toggle & Strength Indicator -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-micro">
+              <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="reg-password" type="password" name="password" autocomplete="new-password" required placeholder="Create a strong password" aria-describedby="password-strength-label" class="w-full h-9 pl-sm pr-10 rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-for="reg-password" aria-label="Show password" aria-pressed="false" class="absolute right-xs w-7 h-7 rounded-xs text-light-muted hover:text-light-on-surface hover:bg-light-surface-hover inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <i data-lucide="eye" class="w-4 h-4 icon-show" aria-hidden="true"></i>
+                  <i data-lucide="eye-off" class="w-4 h-4 icon-hide hidden" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div class="pt-micro flex flex-col gap-micro">
+                <div class="grid grid-cols-4 gap-micro" aria-hidden="true">
+                  <span id="str-bar-1" class="h-1 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+                  <span id="str-bar-2" class="h-1 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+                  <span id="str-bar-3" class="h-1 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+                  <span id="str-bar-4" class="h-1 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+                </div>
+                <span id="password-strength-label" data-design-text-token="label-md" class="font-label text-label-md text-light-muted">
+                  Minimum 8 characters, including a number and symbol.
+                </span>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div data-component-id="input-field-password-confirm" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-micro">
+              <label for="reg-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm Password</label>
+              <div class="relative flex items-center">
+                <input id="reg-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" required placeholder="Re-enter your password" aria-describedby="confirm-hint" class="w-full h-9 pl-sm pr-10 rounded-sm border border-light-outline bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-for="reg-confirm-password" aria-label="Show confirm password" aria-pressed="false" class="absolute right-xs w-7 h-7 rounded-xs text-light-muted hover:text-light-on-surface hover:bg-light-surface-hover inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <i data-lucide="eye" class="w-4 h-4 icon-show" aria-hidden="true"></i>
+                  <i data-lucide="eye-off" class="w-4 h-4 icon-hide hidden" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="confirm-hint" data-design-text-token="label-md" class="font-label text-label-md text-light-muted">
+                Must match the password entered above.
+              </span>
+            </div>
+
+            <!-- Terms and Conditions Checkbox -->
+            <div class="pt-micro">
+              <label class="inline-flex items-start gap-xs cursor-pointer select-none">
+                <input type="checkbox" name="terms" required class="mt-0.5 w-4 h-4 rounded-xs border-light-outline text-light-primary focus:ring-light-primary focus:ring-offset-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  I agree to the
+                  <a href="#" class="text-light-primary hover:text-light-primary-hover font-medium">Terms of Service</a>
+                  and
+                  <a href="#" class="text-light-primary hover:text-light-primary-hover font-medium">Privacy Policy</a>.
+                </span>
+              </label>
+            </div>
+
+            <!-- Create Workspace Button -->
+            <div class="pt-xs">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-10 px-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary rounded-sm inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Workspace</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Existing Account Link -->
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+          <span data-design-text-token="body-sm">Already have an account?</span>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-primary-hover ml-micro transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-xs">
+            Sign in.
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.querySelectorAll('[data-toggle-for]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle-for'));
+          if (!input) return;
+          const isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          const iconShow = btn.querySelector('.icon-show');
+          const iconHide = btn.querySelector('.icon-hide');
+          if (iconShow && iconHide) {
+            iconShow.classList.toggle('hidden', isHidden);
+            iconHide.classList.toggle('hidden', !isHidden);
+          }
+        });
+      });
+
+      const pw = document.getElementById('reg-password');
+      const confirmPw = document.getElementById('reg-confirm-password');
+      const confirmHint = document.getElementById('confirm-hint');
+      const strengthLabel = document.getElementById('password-strength-label');
+      const bars = [1, 2, 3, 4].map((i) => document.getElementById(`str-bar-${i}`));
+
+      if (pw && strengthLabel) {
+        pw.addEventListener('input', () => {
+          const val = pw.value;
+          let score = 0;
+          if (val.length >= 8) score++;
+          if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+          if (/\d/.test(val)) score++;
+          if (/[^A-Za-z0-9]/.test(val)) score++;
+
+          const colors = ['bg-light-error', 'bg-light-warning', 'bg-light-info', 'bg-light-success'];
+          const labels = [
+            'Minimum 8 characters, including a number and symbol.',
+            'Weak — add uppercase letters, numbers, or symbols.',
+            'Fair — add a number or special character.',
+            'Good — almost there, add a symbol for stronger security.',
+            'Strong — meets all workspace security requirements.'
+          ];
+
+          bars.forEach((bar, idx) => {
+            if (!bar) return;
+            bar.className = 'h-1 rounded-full transition-colors duration-state-change ' +
+              (idx < score ? colors[Math.max(0, score - 1)] : 'bg-light-outline-variant');
+          });
+          strengthLabel.textContent = val.length === 0 ? labels[0] : labels[score];
+        });
+      }
+
+      if (pw && confirmPw && confirmHint) {
+        const checkMatch = () => {
+          if (!confirmPw.value) {
+            confirmHint.textContent = 'Must match the password entered above.';
+            confirmHint.className = 'font-label text-label-md text-light-muted';
+            confirmPw.removeAttribute('aria-invalid');
+          } else if (confirmPw.value !== pw.value) {
+            confirmHint.textContent = 'Passwords do not match.';
+            confirmHint.className = 'font-label text-label-md text-light-error';
+            confirmPw.setAttribute('aria-invalid', 'true');
+          } else {
+            confirmHint.textContent = 'Passwords match.';
+            confirmHint.className = 'font-label text-label-md text-light-success';
+            confirmPw.removeAttribute('aria-invalid');
+          }
+        };
+        confirmPw.addEventListener('input', checkMatch);
+        pw.addEventListener('input', checkMatch);
+      }
+    });
+  </script>
+
+
+</body></html>

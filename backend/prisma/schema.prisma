@@ -1,0 +1,12 @@
+// Prisma Schema for AI Customer Support Management Platform
+// Database provider: PostgreSQL
+// Note: No data models are defined at this stage. Add models here as modules are implemented.
+// Connection URL is provided via the DATABASE_URL environment variable at runtime.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
