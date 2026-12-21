@@ -1,6 +1,6 @@
 // Prisma Schema for AI Customer Support Management Platform
 // Database provider: PostgreSQL
-// Note: No data models are defined at this stage. Add models here as modules are implemented.
+// Multi-tenant architecture: every entity belongs to a company
 // Connection URL is provided via the DATABASE_URL environment variable at runtime.
 
 generator client {
@@ -9,4 +9,133 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  AGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum MessageType {
+  AGENT_REPLY
+  CUSTOMER_REPLY
+  INTERNAL_NOTE
+}
+
+model Company {
+  id          String   @id @default(uuid())
+  name        String
+  email       String?
+  website     String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+  customers   Customer[]
+  tickets     Ticket[]
+
+  @@map("companies")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  companyId String
+  name      String
+  email     String    @unique
+  password  String?
+  role      UserRole  @default(AGENT)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  company       Company      @relation(fields: [companyId], references: [id])
+  assignedTickets Ticket[]   @relation("AssignedTickets")
+  sentMessages  TicketMessage[]
+
+  @@map("users")
+  @@index([companyId])
+  @@unique([companyId, id])
+}
+
+model Customer {
+  id          String   @id @default(uuid())
+  companyId   String
+  fullName    String
+  email       String
+  phone       String?
+  organization String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company  Company @relation(fields: [companyId], references: [id])
+  tickets  Ticket[]
+  messages TicketMessage[]
+
+  @@map("customers")
+  @@index([companyId])
+  @@unique([companyId, email])
+  @@unique([companyId, id])
+}
+
+model Ticket {
+  id          String        @id @default(uuid())
+  companyId   String
+  customerId  String
+  subject     String
+  description String
+  priority    TicketPriority @default(MEDIUM)
+  status      TicketStatus   @default(OPEN)
+  assignedToId String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  company   Company   @relation(fields: [companyId], references: [id])
+  customer  Customer  @relation(fields: [companyId, customerId], references: [companyId, id])
+  assignedTo User?    @relation("AssignedTickets", fields: [companyId, assignedToId], references: [companyId, id])
+  messages  TicketMessage[]
+
+  @@map("tickets")
+  @@index([companyId])
+  @@index([customerId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([priority])
+  @@unique([companyId, id])
+}
+
+model TicketMessage {
+  id        String      @id @default(uuid())
+  ticketId  String
+  companyId String
+  userId    String?
+  customerId String?
+  content   String
+  type      MessageType @default(AGENT_REPLY)
+  createdAt DateTime    @default(now())
+
+  ticket   Ticket   @relation(fields: [companyId, ticketId], references: [companyId, id])
+  user     User?    @relation(fields: [companyId, userId], references: [companyId, id])
+  customer Customer? @relation(fields: [companyId, customerId], references: [companyId, id])
+
+  @@map("ticket_messages")
+  @@index([ticketId])
+  @@index([userId])
+  @@index([customerId])
+  @@index([createdAt])
 }
