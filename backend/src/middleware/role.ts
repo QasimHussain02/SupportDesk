@@ -1,13 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { UserRole } from "@prisma/client";
-import { AuthenticatedUser } from "@/types";
 import { AppError } from "@/utils/errorHandler";
 
 type Role = UserRole;
 
 export const authorize = (...allowedRoles: Role[]) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
-    const user = (req as any).user as AuthenticatedUser | undefined;
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    const user = req.user;
 
     if (!user) {
       throw new AppError("Authentication required.", 401);

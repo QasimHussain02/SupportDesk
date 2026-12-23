@@ -1,16 +1,10 @@
-import { PrismaClient, UserRole } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+import { UserRole } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { config } from "@/config";
 import { AppError } from "@/utils/errorHandler";
 import { RegisterInput, LoginInput } from "./auth.validation";
-
-const connectionString = config.databaseUrl;
-const pool = new Pool({ connectionString });
-const adapter = new PrismaPg(pool);
-const prisma = new PrismaClient({ adapter });
+import { prisma } from "@/config/prisma";
 
 export interface AuthUser {
   id: string;

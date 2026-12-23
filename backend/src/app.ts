@@ -4,6 +4,9 @@ import cors from "cors";
 import morgan from "morgan";
 import dotenv from "dotenv";
 import authRoutes from "@/modules/auth/auth.routes";
+import usersRoutes from "@/modules/users/users.routes";
+import dashboardRoutes from "@/modules/dashboard/dashboard.routes";
+import customersRoutes from "@/modules/customers/customers.routes";
 import { errorHandler } from "@/utils/errorHandler";
 
 dotenv.config();
@@ -33,6 +36,9 @@ app.get("/health", (_req, res) => {
 
 // API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/customers", customersRoutes);
 
 // Centralized error handling (must be last)
 app.use(errorHandler);

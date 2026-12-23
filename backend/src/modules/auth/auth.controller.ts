@@ -25,6 +25,7 @@ export const authController = {
         data: {
           user: {
             id: result.user.id,
+            companyId: result.user.companyId,
             name: result.user.name,
             email: result.user.email,
             role: result.user.role,
@@ -52,6 +53,7 @@ export const authController = {
         data: {
           user: {
             id: result.user.id,
+            companyId: result.user.companyId,
             name: result.user.name,
             email: result.user.email,
             role: result.user.role,

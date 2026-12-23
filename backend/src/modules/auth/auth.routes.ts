@@ -28,7 +28,7 @@ const validate =
 
 router.post("/register", validate(registerSchema), authController.register);
 router.post("/login", validate(loginSchema), authController.login);
-router.post("/logout", authenticate, authController.logout);
+router.post("/logout", authController.logout);
 
 // Protected test route (authenticated users only)
 router.get(
@@ -41,6 +41,7 @@ router.get(
       message: "Authenticated access successful",
       data: {
         user: req.user,
+        company: req.user.company,
       },
     });
   })
